@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.web.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.crimemapper.javafx.controller.MainDashboardController">
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+         <menus>
+            <Menu mnemonicParsing="false" text="File">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Exit" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="View">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="Refresh Data" />
+                  <SeparatorMenuItem mnemonicParsing="false" />
+                  <MenuItem mnemonicParsing="false" text="Settings" />
+               </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Help">
+               <items>
+                  <MenuItem mnemonicParsing="false" text="About" />
+               </items>
+            </Menu>
+         </menus>
+      </MenuBar>
+   </top>
+   <center>
+      <StackPane>
+         <!-- Login Panel -->
+         <AnchorPane fx:id="loginPanel" style="-fx-background-color: #f0f0f0;">
+            <children>
+               <VBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                  <children>
+                     <Label text="CrimeMapper Login" textFill="#2c3e50">
+                        <font>
+                           <Font name="System Bold" size="24.0" />
+                        </font>
+                     </Label>
+                     <VBox alignment="CENTER" spacing="10.0">
+                        <children>
+                           <TextField fx:id="usernameField" promptText="Username" prefWidth="200.0" />
+                           <PasswordField fx:id="passwordField" promptText="Password" prefWidth="200.0" />
+                           <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLogin" prefWidth="200.0" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Login" />
+                           <Label fx:id="loginErrorLabel" textFill="#e74c3c" />
+                        </children>
+                     </VBox>
+                  </children>
+               </VBox>
+            </children>
+         </AnchorPane>
+         
+         <!-- Main Application -->
+         <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <tabs>
+               <Tab fx:id="dashboardTab" text="Dashboard">
+                  <content>
+                     <ScrollPane fitToWidth="true" fitToHeight="true">
+                        <content>
+                           <VBox spacing="20.0" style="-fx-padding: 20;">
+                              <children>
+                                 <!-- Summary Cards -->
+                                 <HBox spacing="20.0">
+                                    <children>
+                                       <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #e8f4fd; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label fx:id="totalCrimesLabel" text="410" textFill="#2980b9">
+                                                <font>
+                                                   <Font name="System Bold" size="36.0" />
+                                                </font>
+                                             </Label>
+                                             <Label text="Total Crimes" textFill="#7f8c8d" />
+                                          </children>
+                                       </VBox>
+                                       <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #e8f5e8; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label fx:id="totalAlertsLabel" text="25" textFill="#27ae60">
+                                                <font>
+                                                   <Font name="System Bold" size="36.0" />
+                                                </font>
+                                             </Label>
+                                             <Label text="Active Alerts" textFill="#7f8c8d" />
+                                          </children>
+                                       </VBox>
+                                       <VBox alignment="CENTER" spacing="5.0" style="-fx-background-color: #fff3cd; -fx-background-radius: 10; -fx-padding: 20;" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label fx:id="avgSafetyScoreLabel" text="72.5" textFill="#f39c12">
+                                                <font>
+                                                   <Font name="System Bold" size="36.0" />
+                                                </font>
+                                             </Label>
+                                             <Label text="Avg Safety Score" textFill="#7f8c8d" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 
+                                 <!-- Charts -->
+                                 <HBox spacing="20.0">
+                                    <children>
+                                       <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label text="Crime Types Distribution" textFill="#2c3e50">
+                                                <font>
+                                                   <Font name="System Bold" size="16.0" />
+                                                </font>
+                                             </Label>
+                                             <PieChart fx:id="crimeTypeChart" prefHeight="300.0" prefWidth="400.0" />
+                                          </children>
+                                       </VBox>
+                                       <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                          <children>
+                                             <Label text="Crimes by District" textFill="#2c3e50">
+                                                <font>
+                                                   <Font name="System Bold" size="16.0" />
+                                                </font>
+                                             </Label>
+                                             <BarChart fx:id="districtChart" prefHeight="300.0" prefWidth="400.0">
+                                                <xAxis>
+                                                   <CategoryAxis />
+                                                </xAxis>
+                                                <yAxis>
+                                                   <NumberAxis />
+                                                </yAxis>
+                                             </BarChart>
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 
+                                 <!-- Safety Trend Chart -->
+                                 <VBox spacing="10.0">
+                                    <children>
+                                       <Label text="Safety Score Trend (Last 7 Days)" textFill="#2c3e50">
+                                          <font>
+                                             <Font name="System Bold" size="16.0" />
+                                          </font>
+                                       </Label>
+                                       <LineChart fx:id="safetyTrendChart" prefHeight="250.0" prefWidth="800.0">
+                                          <xAxis>
+                                             <CategoryAxis />
+                                          </xAxis>
+                                          <yAxis>
+                                             <NumberAxis />
+                                          </yAxis>
+                                       </LineChart>
+                                    </children>
+                                 </VBox>
+                                 
+                                 <!-- Last Updated -->
+                                 <HBox alignment="CENTER_RIGHT">
+                                    <children>
+                                       <Label fx:id="lastUpdatedLabel" text="Last updated: 2024-01-15 16:30:00" textFill="#7f8c8d" />
+                                    </children>
+                                 </HBox>
+                              </children>
+                           </VBox>
+                        </content>
+                     </ScrollPane>
+                  </content>
+               </Tab>
+               
+               <Tab fx:id="mapTab" text="Map &amp; Navigation">
+                  <content>
+                     <VBox spacing="10.0" style="-fx-padding: 10;">
+                        <children>
+                           <!-- Map Controls -->
+                           <HBox spacing="10.0" alignment="CENTER_LEFT">
+                              <children>
+                                 <TextField fx:id="searchField" promptText="Search location..." prefWidth="200.0" />
+                                 <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+                                 <Separator orientation="VERTICAL" />
+                                 <Label text="Area:" />
+                                 <ComboBox fx:id="areaComboBox" onAction="#handleAreaSelection" prefWidth="150.0" />
+                                 <Separator orientation="VERTICAL" />
+                                 <Label text="Radius:" />
+                                 <Slider fx:id="radiusSlider" max="10.0" min="0.5" prefWidth="100.0" value="2.0" />
+                                 <Label fx:id="radiusLabel" text="2.0 km" />
+                              </children>
+                           </HBox>
+                           
+                           <!-- Map View -->
+                           <WebView fx:id="mapWebView" prefHeight="600.0" prefWidth="1000.0" />
+                        </children>
+                     </VBox>
+                  </content>
+               </Tab>
+               
+               <Tab fx:id="alertsTab" text="Citizen Alerts">
+                  <content>
+                     <VBox spacing="10.0" style="-fx-padding: 10;">
+                        <children>
+                           <!-- Alert Controls -->
+                           <HBox spacing="10.0" alignment="CENTER_LEFT">
+                              <children>
+                                 <Button fx:id="refreshAlertsButton" mnemonicParsing="false" onAction="#handleRefreshAlerts" text="Refresh" />
+                                 <Button fx:id="createAlertButton" mnemonicParsing="false" onAction="#handleCreateAlert" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Create Alert" />
+                              </children>
+                           </HBox>
+                           
+                           <!-- Alerts Table -->
+                           <TableView fx:id="alertsTable" prefHeight="600.0" prefWidth="1000.0">
+                              <columns>
+                                 <TableColumn fx:id="alertTypeColumn" prefWidth="150.0" text="Alert Type" />
+                                 <TableColumn fx:id="descriptionColumn" prefWidth="300.0" text="Description" />
+                                 <TableColumn fx:id="severityColumn" prefWidth="80.0" text="Severity" />
+                                 <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Status" />
+                                 <TableColumn fx:id="reportedAtColumn" prefWidth="150.0" text="Reported At" />
+                              </columns>
+                           </TableView>
+                        </children>
+                     </VBox>
+                  </content>
+               </Tab>
+               
+               <Tab fx:id="adminTab" text="Admin Panel">
+                  <content>
+                     <VBox spacing="10.0" style="-fx-padding: 10;">
+                        <children>
+                           <!-- Admin Controls -->
+                           <HBox spacing="10.0" alignment="CENTER_LEFT">
+                              <children>
+                                 <Button fx:id="refreshCrimesButton" mnemonicParsing="false" onAction="#handleRefreshCrimes" text="Refresh Crimes" />
+                                 <Button fx:id="trainModelButton" mnemonicParsing="false" onAction="#handleTrainModel" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" text="Train AI Model" />
+                                 <Button fx:id="updateSafetyScoresButton" mnemonicParsing="false" onAction="#handleUpdateSafetyScores" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="Update Safety Scores" />
+                              </children>
+                           </HBox>
+                           
+                           <!-- Crimes Table -->
+                           <TableView fx:id="crimesTable" prefHeight="600.0" prefWidth="1000.0">
+                              <columns>
+                                 <TableColumn fx:id="crimeTypeColumn" prefWidth="120.0" text="Crime Type" />
+                                 <TableColumn fx:id="locationColumn" prefWidth="250.0" text="Location" />
+                                 <TableColumn fx:id="severityColumn" prefWidth="80.0" text="Severity" />
+                                 <TableColumn fx:id="reportedAtColumn" prefWidth="150.0" text="Reported At" />
+                                 <TableColumn fx:id="verifiedColumn" prefWidth="80.0" text="Verified" />
+                              </columns>
+                           </TableView>
+                        </children>
+                     </VBox>
+                  </content>
+               </Tab>
+            </tabs>
+         </TabPane>
+      </StackPane>
+   </center>
+</BorderPane>

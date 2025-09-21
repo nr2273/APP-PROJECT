@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CrimeMapper - Interactive Map</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        .map-controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .safety-legend {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="map-controls">
+        <h3>CrimeMapper Map</h3>
+        <p>Interactive crime and safety visualization</p>
+        <button onclick="showCrimeData()">Show Crime Data</button>
+        <button onclick="showSafetyScores()">Show Safety Scores</button>
+        <button onclick="clearMap()">Clear Map</button>
+    </div>
+    
+    <div class="safety-legend">
+        <h4>Safety Score Legend</h4>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #27ae60;"></div>
+            <span>Very Safe (80-100)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #f39c12;"></div>
+            <span>Safe (60-79)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #e67e22;"></div>
+            <span>Moderate (40-59)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #e74c3c;"></div>
+            <span>Unsafe (20-39)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: #8e44ad;"></div>
+            <span>Very Unsafe (0-19)</span>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <script>
+        // Sample map implementation (in a real app, this would use Google Maps or OpenStreetMap)
+        const mapContainer = document.getElementById('map');
+        
+        // Create a simple grid-based map representation
+        function createMap() {
+            mapContainer.innerHTML = `
+                <div style="
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(45deg, #f0f0f0 25%, transparent 25%), 
+                                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%), 
+                                linear-gradient(45deg, transparent 75%, #f0f0f0 75%), 
+                                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+                    background-size: 20px 20px;
+                    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                ">
+                    <div style="
+                        background: white;
+                        padding: 40px;
+                        border-radius: 10px;
+                        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+                        text-align: center;
+                        max-width: 400px;
+                    ">
+                        <h2 style="color: #2c3e50; margin-bottom: 20px;">🗺️ CrimeMapper Interactive Map</h2>
+                        <p style="color: #7f8c8d; margin-bottom: 20px;">
+                            This is a demo map interface. In a production application, this would integrate with 
+                            Google Maps API or OpenStreetMap to show real-time crime data, safety scores, and 
+                            provide safe-path navigation.
+                        </p>
+                        <div style="margin: 20px 0;">
+                            <button onclick="showCrimeData()" style="
+                                background: #e74c3c; 
+                                color: white; 
+                                border: none; 
+                                padding: 10px 20px; 
+                                border-radius: 5px; 
+                                margin: 5px;
+                                cursor: pointer;
+                            ">Show Crime Data</button>
+                            <button onclick="showSafetyScores()" style="
+                                background: #27ae60; 
+                                color: white; 
+                                border: none; 
+                                padding: 10px 20px; 
+                                border-radius: 5px; 
+                                margin: 5px;
+                                cursor: pointer;
+                            ">Show Safety Scores</button>
+                        </div>
+                        <div id="mapData" style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; display: none;">
+                            <h4>Sample Data</h4>
+                            <p id="dataContent"></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function showCrimeData() {
+            const dataContent = document.getElementById('dataContent');
+            const mapData = document.getElementById('mapData');
+            
+            dataContent.innerHTML = `
+                <strong>Recent Crimes in Area:</strong><br>
+                • Theft at 123 Main St (2 hours ago)<br>
+                • Assault at 456 Oak Ave (4 hours ago)<br>
+                • Burglary at 789 Pine St (6 hours ago)<br>
+                • Vandalism at 321 Elm St (8 hours ago)
+            `;
+            mapData.style.display = 'block';
+        }
+        
+        function showSafetyScores() {
+            const dataContent = document.getElementById('dataContent');
+            const mapData = document.getElementById('mapData');
+            
+            dataContent.innerHTML = `
+                <strong>Area Safety Scores:</strong><br>
+                • Downtown: 72/100 (Safe)<br>
+                • Central Park: 85/100 (Very Safe)<br>
+                • Brooklyn Heights: 68/100 (Safe)<br>
+                • Queens Village: 45/100 (Moderate)<br>
+                • Financial District: 78/100 (Safe)
+            `;
+            mapData.style.display = 'block';
+        }
+        
+        function clearMap() {
+            const mapData = document.getElementById('mapData');
+            mapData.style.display = 'none';
+        }
+        
+        // Initialize map when page loads
+        createMap();
+    </script>
+</body>
+</html>
